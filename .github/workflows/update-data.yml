@@ -1,0 +1,59 @@
+name: Update Data
+
+on:
+  schedule:
+    # Run at 08:00 ICT (01:00 UTC) Monday-Friday
+    - cron: '0 1 * * 1-5'
+  workflow_dispatch:
+    # Allow manual trigger
+    inputs:
+      force:
+        description: 'Force data update'
+        required: false
+        default: 'false'
+        type: boolean
+
+jobs:
+  fetch-and-deploy:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event.inputs.force == 'true'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch latest data
+        run: npm run fetch-data
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+
+      - name: Check for changes
+        id: check_changes
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/
+          git diff --staged --quiet || echo "CHANGES_DETECTED=true" >> $GITHUB_OUTPUT
+
+      - name: Commit and push changes
+        if: steps.check_changes.outputs.CHANGES_DETECTED == 'true'
+        run: |
+          git commit -m "data: auto-update prices $(date +%Y-%m-%d)"
+          git push origin main
+
+      - name: Trigger Vercel deploy
+        if: steps.check_changes.outputs.CHANGES_DETECTED == 'true'
+        run: |
+          curl -X POST "${{ secrets.VERCEL_DEPLOY_HOOK_URL }}"

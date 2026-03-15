@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "date": "2026-03-14",
+    "source": "OFFO (สำนักงานกองทุนน้ำมันเชื้อเพลิง)"
+  },
+  "netBalance": -786000000,
+  "oilAccount": 36949000000,
+  "lpgAccount": -37735000000,
+  "dailySubsidy": {
+    "diesel": 1445000000,
+    "total": 1758000000
+  },
+  "alert": true
+}

@@ -1,0 +1,98 @@
+{
+  "common": {
+    "lastUpdated": "Data as of {date}",
+    "disclaimer": "Data requires re-deployment to update. Please refresh the page.",
+    "loading": "Loading...",
+    "error": "An error occurred"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About"
+  },
+  "header": {
+    "title": "Thai Oil Price Dashboard",
+    "subtitle": "Track oil prices and fuel price structure"
+  },
+  "stats": {
+    "brent": "Brent Crude",
+    "brentDesc": "Brent Crude Oil Price (USD/bbl)",
+    "mops": "MOPS Diesel",
+    "mopsDesc": "Singapore Diesel Price (USD/bbl)",
+    "fund": "Oil Fund",
+    "fundDesc": "Daily Subsidy",
+    "fx": "Exchange Rate",
+    "fxDesc": "THB/USD",
+    "changeUp": "Up",
+    "changeDown": "Down",
+    "noChange": "No change"
+  },
+  "chart": {
+    "globalTitle": "Global Oil Prices (30 Days)",
+    "structureTitle": "Thai Fuel Price Structure",
+    "combinedTitle": "Global Oil Prices vs Thai Retail Prices",
+    "date": "Date",
+    "price": "Price",
+    "brent": "Brent Crude",
+    "wti": "WTI",
+    "mops": "MOPS Diesel",
+    "usdPerBbl": "USD/bbl",
+    "thbPerLiter": "THB/L",
+    "gasohol95": "Gasohol 95",
+    "dieselB7": "Diesel B7",
+    "globalPrices": "Global Prices",
+    "thaiPrices": "Thai Retail Prices"
+  },
+  "structure": {
+    "exRefinery": "Ex-Refinery Price",
+    "exciseTax": "Excise Tax",
+    "municipalTax": "Municipal Tax",
+    "conservationFund": "Conservation Fund",
+    "vat": "VAT",
+    "marketingMargin": "Marketing Margin",
+    "oilFund": "Oil Stabilization Fund",
+    "retailPrice": "Retail Price",
+    "subsidy": "Subsidy",
+    "collection": "Collection"
+  },
+  "fund": {
+    "title": "Oil Stabilization Fund Status",
+    "netBalance": "Net Balance",
+    "oilAccount": "Oil Account",
+    "lpgAccount": "LPG Account",
+    "dailySubsidy": "Daily Subsidy",
+    "diesel": "Diesel",
+    "total": "Total",
+    "alertTitle": "⚠️ Fund Alert",
+    "alertMessage": "The Oil Stabilization Fund has a negative balance, which may affect future fuel price adjustments.",
+    "millionPerDay": "Million THB/day",
+    "baht": "THB"
+  },
+  "about": {
+    "title": "About",
+    "description": "Thai Oil Price Dashboard is an open-source project displaying global oil prices and Thai retail fuel prices with detailed price structure breakdowns.",
+    "features": "Features",
+    "feature1": "Display Brent, WTI, and MOPS crude oil prices for the past 30 days",
+    "feature2": "Show Thai retail fuel price structure (taxes, funds, marketing margin)",
+    "feature3": "Track Oil Stabilization Fund status",
+    "feature4": "Support Thai and English languages",
+    "dataSources": "Data Sources",
+    "source1": "PTT OR SOAP API - Retail fuel prices",
+    "source2": "EIA (U.S. Energy Information Administration) - Crude oil prices",
+    "source3": "EPPO - Fuel price structure",
+    "source4": "OFFO - Oil Stabilization Fund status",
+    "license": "License",
+    "licenseDesc": "This project is released under the MIT License",
+    "github": "View source on GitHub"
+  },
+  "footer": {
+    "disclaimer": "This data is for educational and reference purposes only. It is not financial or investment advice. Please verify with official sources before use.",
+    "sources": "Data Sources",
+    "github": "GitHub",
+    "license": "MIT License",
+    "madeWith": "Made with ❤️ for Thai citizens"
+  },
+  "crisis": {
+    "title": "⚠️ Alert",
+    "dismiss": "Dismiss"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "buildDate": "2026-03-14",
+    "buildTimestamp": "2026-03-14T08:00:00Z",
+    "sources": ["PTT OR SOAP API", "EIA", "Argus Media"]
+  },
+  "globalOil": [
+    { "date": "2026-02-13", "brent": 75.45, "wti": 71.32, "mopsDiesel": 92.20, "thbUsd": 35.15 },
+    { "date": "2026-02-14", "brent": 76.12, "wti": 72.05, "mopsDiesel": 93.10, "thbUsd": 35.18 },
+    { "date": "2026-02-17", "brent": 75.88, "wti": 71.75, "mopsDiesel": 92.85, "thbUsd": 35.12 },
+    { "date": "2026-02-18", "brent": 77.20, "wti": 73.10, "mopsDiesel": 94.25, "thbUsd": 35.22 },
+    { "date": "2026-02-19", "brent": 78.05, "wti": 73.95, "mopsDiesel": 95.00, "thbUsd": 35.28 },
+    { "date": "2026-02-20", "brent": 77.80, "wti": 73.65, "mopsDiesel": 94.75, "thbUsd": 35.25 },
+    { "date": "2026-02-21", "brent": 78.50, "wti": 74.40, "mopsDiesel": 95.50, "thbUsd": 35.30 },
+    { "date": "2026-02-24", "brent": 79.10, "wti": 75.00, "mopsDiesel": 96.10, "thbUsd": 35.35 },
+    { "date": "2026-02-25", "brent": 78.85, "wti": 74.75, "mopsDiesel": 95.85, "thbUsd": 35.32 },
+    { "date": "2026-02-26", "brent": 79.50, "wti": 75.45, "mopsDiesel": 96.50, "thbUsd": 35.40 },
+    { "date": "2026-02-27", "brent": 80.20, "wti": 76.15, "mopsDiesel": 97.20, "thbUsd": 35.45 },
+    { "date": "2026-02-28", "brent": 79.95, "wti": 75.90, "mopsDiesel": 96.95, "thbUsd": 35.42 },
+    { "date": "2026-03-03", "brent": 80.50, "wti": 76.50, "mopsDiesel": 97.50, "thbUsd": 35.48 },
+    { "date": "2026-03-04", "brent": 81.25, "wti": 77.25, "mopsDiesel": 98.25, "thbUsd": 35.55 },
+    { "date": "2026-03-05", "brent": 80.80, "wti": 76.80, "mopsDiesel": 97.80, "thbUsd": 35.50 },
+    { "date": "2026-03-06", "brent": 81.50, "wti": 77.55, "mopsDiesel": 98.50, "thbUsd": 35.58 },
+    { "date": "2026-03-07", "brent": 80.95, "wti": 76.95, "mopsDiesel": 97.95, "thbUsd": 35.52 },
+    { "date": "2026-03-10", "brent": 81.10, "wti": 77.15, "mopsDiesel": 98.10, "thbUsd": 35.55 },
+    { "date": "2026-03-11", "brent": 80.65, "wti": 76.65, "mopsDiesel": 97.65, "thbUsd": 35.48 },
+    { "date": "2026-03-12", "brent": 80.30, "wti": 76.30, "mopsDiesel": 97.30, "thbUsd": 35.42 },
+    { "date": "2026-03-13", "brent": 80.85, "wti": 76.85, "mopsDiesel": 97.85, "thbUsd": 35.50 },
+    { "date": "2026-03-14", "brent": 80.40, "wti": 76.45, "mopsDiesel": 97.50, "thbUsd": 35.20 }
+  ],
+  "events": [
+    {
+      "date": "2026-02-19",
+      "label_th": "ความตึงเครียดตะวันออกกลาง - อิหร่าน",
+      "label_en": "Middle East Tension - Iran",
+      "type": "crisis"
+    },
+    {
+      "date": "2026-03-04",
+      "label_th": "การประชุม OPEC+ ตัดสินใจลดกำลังการผลิต 2 ล้านบาร์เรล/วัน",
+      "label_en": "OPEC+ Cuts 2M bbl/day",
+      "type": "policy"
+    },
+    {
+      "date": "2026-03-11",
+      "label_th": "รายงาน EIA สหรัฐ: สต็อกน้ำมันดิบลดลง 5.2 ล้านบาร์เรล",
+      "label_en": "EIA: Crude Draw -5.2M bbl",
+      "type": "info"
+    }
+  ],
+  "latestRetail": {
+    "date": "2026-03-14",
+    "source": "PTT OR",
+    "fuels": [
+      {
+        "id": "benzene95",
+        "name_th": "เบนซิน 95",
+        "name_en": "Benzene 95",
+        "price": 39.64,
+        "unit": "THB/L"
+      },
+      {
+        "id": "gasohol95",
+        "name_th": "แก๊สโซฮอล์ 95",
+        "name_en": "Gasohol 95",
+        "price": 31.05,
+        "unit": "THB/L"
+      },
+      {
+        "id": "gasohol91",
+        "name_th": "แก๊สโซฮอล์ 91",
+        "name_en": "Gasohol 91",
+        "price": 30.59,
+        "unit": "THB/L"
+      },
+      {
+        "id": "gasoholE20",
+        "name_th": "แก๊สโซฮอล์ E20",
+        "name_en": "Gasohol E20",
+        "price": 28.49,
+        "unit": "THB/L"
+      },
+      {
+        "id": "gasoholE85",
+        "name_th": "แก๊สโซฮอล์ E85",
+        "name_en": "Gasohol E85",
+        "price": 23.49,
+        "unit": "THB/L"
+      },
+      {
+        "id": "dieselB7",
+        "name_th": "ดีเซล B7",
+        "name_en": "Diesel B7",
+        "price": 33.49,
+        "unit": "THB/L"
+      },
+      {
+        "id": "dieselB20",
+        "name_th": "ดีเซล B20",
+        "name_en": "Diesel B20",
+        "price": 32.99,
+        "unit": "THB/L"
+      },
+      {
+        "id": "premiumDiesel",
+        "name_th": "ดีเซลพรีเมียม",
+        "name_en": "Premium Diesel",
+        "price": 36.49,
+        "unit": "THB/L"
+      },
+      {
+        "id": "ngv",
+        "name_th": "NGV",
+        "name_en": "NGV",
+        "price": 15.64,
+        "unit": "THB/kg"
+      }
+    ]
+  },
+  "thaiRetailHistory": [
+    { "date": "2026-02-13", "gasohol95": 29.84, "dieselB7": 32.29 },
+    { "date": "2026-02-14", "gasohol95": 29.91, "dieselB7": 32.36 },
+    { "date": "2026-02-17", "gasohol95": 29.88, "dieselB7": 32.33 },
+    { "date": "2026-02-18", "gasohol95": 30.04, "dieselB7": 32.49 },
+    { "date": "2026-02-19", "gasohol95": 30.15, "dieselB7": 32.60 },
+    { "date": "2026-02-20", "gasohol95": 30.11, "dieselB7": 32.56 },
+    { "date": "2026-02-21", "gasohol95": 30.22, "dieselB7": 32.67 },
+    { "date": "2026-02-24", "gasohol95": 30.32, "dieselB7": 32.77 },
+    { "date": "2026-02-25", "gasohol95": 30.28, "dieselB7": 32.73 },
+    { "date": "2026-02-26", "gasohol95": 30.39, "dieselB7": 32.84 },
+    { "date": "2026-02-27", "gasohol95": 30.52, "dieselB7": 32.97 },
+    { "date": "2026-02-28", "gasohol95": 30.48, "dieselB7": 32.93 },
+    { "date": "2026-03-03", "gasohol95": 30.58, "dieselB7": 33.03 },
+    { "date": "2026-03-04", "gasohol95": 30.72, "dieselB7": 33.17 },
+    { "date": "2026-03-05", "gasohol95": 30.64, "dieselB7": 33.09 },
+    { "date": "2026-03-06", "gasohol95": 30.78, "dieselB7": 33.23 },
+    { "date": "2026-03-07", "gasohol95": 30.68, "dieselB7": 33.13 },
+    { "date": "2026-03-10", "gasohol95": 30.71, "dieselB7": 33.16 },
+    { "date": "2026-03-11", "gasohol95": 30.61, "dieselB7": 33.06 },
+    { "date": "2026-03-12", "gasohol95": 30.54, "dieselB7": 32.99 },
+    { "date": "2026-03-13", "gasohol95": 30.66, "dieselB7": 33.11 },
+    { "date": "2026-03-14", "gasohol95": 30.75, "dieselB7": 33.19 }
+  ]
+}

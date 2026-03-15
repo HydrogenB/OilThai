@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "date": "2026-03-14",
+    "source": "EPPO (สำนักงานนโยบายและแผนพลังงาน)",
+    "source_en": "EPPO (Energy Policy and Planning Office)",
+    "note_th": "โครงสร้างราคาอ้างอิง ณ วันที่ 14 มีนาคม 2569",
+    "note_en": "Reference price structure as of March 14, 2026",
+    "unit": "THB/L (บาท/ลิตร)"
+  },
+  "fuels": [
+    {
+      "id": "gasohol95",
+      "name_th": "แก๊สโซฮอล์ 95",
+      "name_en": "Gasohol 95",
+      "retailPrice": 30.75,
+      "structure": {
+        "exRefinery": 20.15,
+        "exciseTax": 5.85,
+        "municipalTax": 0.59,
+        "conservationFund": 0.50,
+        "vat": 1.84,
+        "marketingMargin": 3.00,
+        "oilFundSubsidy": -1.18
+      }
+    },
+    {
+      "id": "gasohol91",
+      "name_th": "แก๊สโซฮอล์ 91",
+      "name_en": "Gasohol 91",
+      "retailPrice": 30.29,
+      "structure": {
+        "exRefinery": 19.85,
+        "exciseTax": 5.75,
+        "municipalTax": 0.58,
+        "conservationFund": 0.50,
+        "vat": 1.81,
+        "marketingMargin": 2.95,
+        "oilFundSubsidy": -1.10
+      }
+    },
+    {
+      "id": "gasoholE20",
+      "name_th": "แก๊สโซฮอล์ E20",
+      "name_en": "Gasohol E20",
+      "retailPrice": 28.19,
+      "structure": {
+        "exRefinery": 18.50,
+        "exciseTax": 4.95,
+        "municipalTax": 0.50,
+        "conservationFund": 0.50,
+        "vat": 1.68,
+        "marketingMargin": 2.90,
+        "oilFundSubsidy": -0.84
+      }
+    },
+    {
+      "id": "gasoholE85",
+      "name_th": "แก๊สโซฮอล์ E85",
+      "name_en": "Gasohol E85",
+      "retailPrice": 23.19,
+      "structure": {
+        "exRefinery": 14.90,
+        "exciseTax": 3.20,
+        "municipalTax": 0.32,
+        "conservationFund": 0.50,
+        "vat": 1.39,
+        "marketingMargin": 2.88,
+        "oilFundSubsidy": 0.00
+      }
+    },
+    {
+      "id": "dieselB7",
+      "name_th": "ดีเซล B7",
+      "name_en": "Diesel B7",
+      "retailPrice": 33.19,
+      "structure": {
+        "exRefinery": 24.15,
+        "exciseTax": 5.50,
+        "municipalTax": 0.55,
+        "conservationFund": 0.50,
+        "vat": 1.99,
+        "marketingMargin": 2.80,
+        "oilFundSubsidy": -2.20
+      }
+    },
+    {
+      "id": "dieselB20",
+      "name_th": "ดีเซล B20",
+      "name_en": "Diesel B20",
+      "retailPrice": 32.69,
+      "structure": {
+        "exRefinery": 23.85,
+        "exciseTax": 5.40,
+        "municipalTax": 0.54,
+        "conservationFund": 0.50,
+        "vat": 1.96,
+        "marketingMargin": 2.74,
+        "oilFundSubsidy": -2.30
+      }
+    },
+    {
+      "id": "premiumDiesel",
+      "name_th": "ดีเซลพรีเมียม",
+      "name_en": "Premium Diesel",
+      "retailPrice": 36.19,
+      "structure": {
+        "exRefinery": 26.50,
+        "exciseTax": 5.50,
+        "municipalTax": 0.55,
+        "conservationFund": 0.50,
+        "vat": 2.16,
+        "marketingMargin": 2.78,
+        "oilFundSubsidy": -1.30
+      }
+    },
+    {
+      "id": "benzene95",
+      "name_th": "เบนซิน 95",
+      "name_en": "Benzene 95",
+      "retailPrice": 39.19,
+      "structure": {
+        "exRefinery": 28.20,
+        "exciseTax": 6.30,
+        "municipalTax": 0.63,
+        "conservationFund": 0.50,
+        "vat": 2.34,
+        "marketingMargin": 2.72,
+        "oilFundSubsidy": -1.50
+      }
+    }
+  ]
+}

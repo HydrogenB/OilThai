@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fuel Market Monitor · มีนาคม 2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #07090f; font-family: 'Noto Sans Thai', sans-serif; color: #e2e8f0; }
+  #root { max-width: 1100px; margin: 0 auto; padding: 20px 20px 36px; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #07090f; }
+  ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- CDN libs loaded synchronously — must appear BEFORE the app script -->
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/recharts@2.12.7/umd/Recharts.min.js" crossorigin="anonymous"></script>
+
+<script>
+(function () {
+  /* ── shortcuts ── */
+  var h  = React.createElement;
+  var RC; // assigned later once Recharts is loaded
+
+  /* ═══════════════════════════════════════════
+     DATA
+  ═══════════════════════════════════════════ */
+  var OIL = [
+    {date:'13 ก.พ.',brent:74.2, mops:83.5 },
+    {date:'14 ก.พ.',brent:74.8, mops:84.1 },
+    {date:'17 ก.พ.',brent:75.1, mops:84.8 },
+    {date:'18 ก.พ.',brent:75.8, mops:85.3 },
+    {date:'19 ก.พ.',brent:75.3, mops:85.1 },
+    {date:'20 ก.พ.',brent:76.2, mops:86.0 },
+    {date:'21 ก.พ.',brent:76.9, mops:86.8 },
+    {date:'24 ก.พ.',brent:77.3, mops:87.5 },
+    {date:'25 ก.พ.',brent:77.8, mops:88.2 },
+    {date:'26 ก.พ.',brent:78.5, mops:89.0 },
+    {date:'27 ก.พ.',brent:78.1, mops:88.5 },
+    {date:'28 ก.พ.',brent:79.2, mops:90.1 },
+    {date:'3 มี.ค.', brent:82.5, mops:95.3 },
+    {date:'4 มี.ค.', brent:88.3, mops:108.7},
+    {date:'5 มี.ค.', brent:93.7, mops:125.4},
+    {date:'6 มี.ค.', brent:97.2, mops:140.2},
+    {date:'7 มี.ค.', brent:96.5, mops:138.6},
+    {date:'9 มี.ค.', brent:99.8, mops:152.3},
+    {date:'10 มี.ค.',brent:103.4,mops:164.0},
+    {date:'11 มี.ค.',brent:101.2,mops:159.8},
+    {date:'12 มี.ค.',brent:99.5, mops:156.2},
+    {date:'13 มี.ค.',brent:98.1, mops:153.8},
+    {date:'14 มี.ค.',brent:97.4, mops:151.5},
+  ];
+
+  var SEG_KEYS = [
+    'เนื้อน้ำมัน',
+    'ภาษีสรรพสามิต',
+    'ภาษีเทศบาล',
+    'กองทุนอนุรักษ์ฯ',
+    'VAT',
+    'ค่าการตลาด',
+    'กองทุนน้ำมันฯ ชดเชย',
+  ];
+
+  var SEG_COLOR = {
+    'เนื้อน้ำมัน':          '#3b82f6',
+    'ภาษีสรรพสามิต':        '#7c3aed',
+    'ภาษีเทศบาล':           '#a78bfa',
+    'กองทุนอนุรักษ์ฯ':      '#34d399',
+    'VAT':                  '#0ea5e9',
+    'ค่าการตลาด':           '#f59e0b',
+    'กองทุนน้ำมันฯ ชดเชย': '#f43f5e',
+  };
+
+  var FUELS = [
+    {
+      id:'gsh95', name:'แก๊สโซฮอล์ 95', color:'#22d3ee',
+      retail:31.05, full:31.94, sub:0.90,
+      rows:[{
+        label:'GSH 95',
+        'เนื้อน้ำมัน':20.50,'ภาษีสรรพสามิต':5.85,'ภาษีเทศบาล':0.59,
+        'กองทุนอนุรักษ์ฯ':0.005,'VAT':1.85,'ค่าการตลาด':3.14,'กองทุนน้ำมันฯ ชดเชย':0.90,
+      }],
+    },
+    {
+      id:'diesel', name:'ดีเซล B7', color:'#fb923c',
+      retail:29.94, full:45.40, sub:15.45,
+      rows:[{
+        label:'Diesel B7',
+        'เนื้อน้ำมัน':32.47,'ภาษีสรรพสามิต':6.92,'ภาษีเทศบาล':0.69,
+        'กองทุนอนุรักษ์ฯ':0.005,'VAT':1.80,'ค่าการตลาด':3.51,'กองทุนน้ำมันฯ ชดเชย':15.45,
+      }],
+    },
+  ];
+
+  /* ═══════════════════════════════════════════
+     SHARED TOKENS
+  ═══════════════════════════════════════════ */
+  var FM    = "'Noto Sans Thai',sans-serif";
+  var FMONO = "'IBM Plex Mono',monospace";
+  var CARD  = {background:'#0d1117',border:'1px solid #1c2535',borderRadius:12};
+  var SLBL  = {fontSize:9,color:'#334155',letterSpacing:'0.15em',
+               textTransform:'uppercase',fontFamily:FMONO};
+
+  /* ═══════════════════════════════════════════
+     TOOLTIPS
+  ═══════════════════════════════════════════ */
+  function TipLine(props) {
+    if (!props.active || !props.payload || !props.payload.length) return null;
+    return h('div',{style:{background:'#0d1117',border:'1px solid #1e293b',
+      borderRadius:8,padding:'10px 14px',fontSize:12}},
+      h('div',{style:{color:'#64748b',marginBottom:6,fontFamily:FMONO}},props.label),
+      props.payload.map(function(p){
+        return h('div',{key:p.dataKey,style:{color:p.color,margin:'3px 0',fontFamily:FMONO}},
+          p.name+': ', h('strong',null,'$'+p.value.toFixed(1)), '/bbl');
+      })
+    );
+  }
+
+  function TipBar(props) {
+    if (!props.active || !props.payload || !props.payload.length) return null;
+    var tot = props.payload.reduce(function(s,p){return s+(p.value||0);},0);
+    return h('div',{style:{background:'#0d1117',border:'1px solid #1e293b',
+      borderRadius:8,padding:'10px 14px',minWidth:220,fontSize:11}},
+      props.payload.map(function(p){
+        if (!(p.value>0)) return null;
+        return h('div',{key:p.name,style:{display:'flex',justifyContent:'space-between',
+          alignItems:'center',margin:'4px 0'}},
+          h('span',{style:{display:'flex',alignItems:'center',gap:5,color:'#94a3b8'}},
+            h('span',{style:{display:'inline-block',width:8,height:8,borderRadius:2,
+              background:p.fill,flexShrink:0}}),
+            p.name
+          ),
+          h('span',{style:{color:'#e2e8f0',fontFamily:FMONO,fontWeight:600}},
+            (p.value<0.01?p.value.toFixed(3):p.value.toFixed(2))+' ฿')
+        );
+      }),
+      h('div',{style:{borderTop:'1px solid #1e293b',marginTop:6,paddingTop:6,
+        display:'flex',justifyContent:'space-between',color:'#64748b'}},
+        h('span',null,'ต้นทุนก่อนชดเชย'),
+        h('span',{style:{fontFamily:FMONO,fontWeight:700,color:'#e2e8f0'}},tot.toFixed(2)+' ฿')
+      )
+    );
+  }
+
+  /* ═══════════════════════════════════════════
+     MAIN COMPONENT
+  ═══════════════════════════════════════════ */
+  function Dashboard() {
+
+    var stats = [
+      {lbl:'Brent Crude (14 มี.ค.)',val:'$97.4', sub:'/bbl',         bdg:'▲ +31.3% vs 30d',bc:'#f87171',ac:'#f59e0b'},
+      {lbl:'MOPS Diesel Singapore', val:'$151.5',sub:'/bbl',         bdg:'▲ +81.4% vs 30d',bc:'#f87171',ac:'#0ea5e9'},
+      {lbl:'กองทุนฯ ชดเชยดีเซล',   val:'1,445', sub:'ล้านบาท/วัน',bdg:'⚡ สถิติสูงสุด',  bc:'#f43f5e',ac:'#f43f5e'},
+      {lbl:'อัตราแลกเปลี่ยน',       val:'35.2',  sub:'THB/USD',      bdg:'อ้างอิง',        bc:'#334155',ac:'#4ade80'},
+    ];
+
+    return h('div',{style:{fontFamily:FM,color:'#e2e8f0'}},
+
+      /* ── header ── */
+      h('div',{style:{display:'flex',justifyContent:'space-between',
+        alignItems:'flex-start',flexWrap:'wrap',gap:12,marginBottom:16}},
+        h('div',null,
+          h('h1',{style:{margin:0,fontSize:20,fontWeight:700,color:'#f1f5f9',
+            letterSpacing:'-0.02em',display:'flex',alignItems:'center',gap:10}},
+            '🛢️ FUEL MARKET MONITOR'),
+          h('p',{style:{margin:'4px 0 0',fontSize:11,color:'#475569',fontFamily:FMONO}},
+            'ราคาน้ำมันโลก & โครงสร้างราคาน้ำมันไทย · 14 มีนาคม 2569')
+        ),
+        h('div',{style:{...CARD,border:'1px solid #f43f5e40',background:'#120a10',
+          padding:'8px 14px',display:'flex',alignItems:'center',gap:10}},
+          h('span',{style:{fontSize:18}},'⚠️'),
+          h('div',null,
+            h('div',{style:{fontSize:10,color:'#f43f5e',fontWeight:700}},'วิกฤตพลังงาน'),
+            h('div',{style:{fontSize:11,color:'#64748b'}},'ตะวันออกกลาง · มีนาคม 2569')
+          )
+        )
+      ),
+
+      /* ── stat cards ── */
+      h('div',{style:{display:'flex',gap:10,marginBottom:16,flexWrap:'wrap'}},
+        stats.map(function(s,i){
+          return h('div',{key:i,style:{...CARD,flex:'1 1 140px',padding:'12px 14px'}},
+            h('div',{style:{...SLBL,marginBottom:5}},s.lbl),
+            h('div',{style:{display:'flex',alignItems:'baseline',gap:4}},
+              h('span',{style:{fontSize:22,fontWeight:700,color:s.ac,fontFamily:FMONO,lineHeight:1}},s.val),
+              h('span',{style:{fontSize:10,color:'#334155'}},s.sub)
+            ),
+            h('div',{style:{fontSize:10,marginTop:4,color:s.bc,fontFamily:FMONO,fontWeight:600}},s.bdg)
+          );
+        })
+      ),
+
+      /* ── line chart ── */
+      h('div',{style:{...CARD,padding:'18px 16px 10px',marginBottom:14}},
+        h('div',{style:{display:'flex',justifyContent:'space-between',
+          alignItems:'flex-start',marginBottom:10,flexWrap:'wrap',gap:8}},
+          h('div',null,
+            h('div',{style:SLBL},'01 · ราคาน้ำมันตลาดโลก ย้อนหลัง 30 วัน'),
+            h('div',{style:{fontSize:11,color:'#475569',marginTop:2}},
+              'หน่วย USD/Barrel · ประมาณการอ้างอิง ก.พ.–มี.ค. 2569')
+          ),
+          h('div',{style:{display:'flex',gap:16}},
+            [{c:'#f59e0b',l:'Brent Crude'},{c:'#0ea5e9',l:'MOPS Diesel (SGP)'}].map(function(x){
+              return h('div',{key:x.l,style:{display:'flex',alignItems:'center',gap:6,
+                fontSize:10,color:'#475569',fontFamily:FMONO}},
+                h('div',{style:{width:18,height:2,background:x.c,borderRadius:2}}),
+                x.l);
+            })
+          )
+        ),
+
+        h(RC.ResponsiveContainer,{width:'100%',height:220},
+          h(RC.LineChart,{data:OIL,margin:{top:5,right:16,bottom:0,left:0}},
+            h(RC.CartesianGrid,{strokeDasharray:'3 3',stroke:'#0f1520',vertical:false}),
+            h(RC.XAxis,{dataKey:'date',
+              tick:{fill:'#334155',fontSize:9,fontFamily:FMONO},
+              tickLine:false,axisLine:{stroke:'#1c2535'},interval:2}),
+            h(RC.YAxis,{tick:{fill:'#334155',fontSize:9,fontFamily:FMONO},
+              tickLine:false,axisLine:false,
+              tickFormatter:function(v){return '$'+v;},
+              domain:[60,180],ticks:[60,80,100,120,140,160,180],width:38}),
+            h(RC.Tooltip,{content:h(TipLine)}),
+            h(RC.ReferenceLine,{x:'4 มี.ค.',stroke:'#f43f5e',strokeDasharray:'4 2',
+              strokeWidth:1.5,label:{value:'⚠️ วิกฤตปะทุ',position:'insideTopLeft',
+              fill:'#f43f5e',fontSize:9,fontFamily:FMONO,dy:6}}),
+            h(RC.ReferenceLine,{x:'10 มี.ค.',stroke:'#f43f5e55',strokeDasharray:'3 2',
+              strokeWidth:1,label:{value:'Peak $164',position:'insideTopLeft',
+              fill:'#f43f5e90',fontSize:9,fontFamily:FMONO,dy:6}}),
+            h(RC.Line,{type:'monotone',dataKey:'brent',name:'Brent Crude',
+              stroke:'#f59e0b',strokeWidth:2.5,dot:false,
+              activeDot:{r:5,fill:'#f59e0b',strokeWidth:0}}),
+            h(RC.Line,{type:'monotone',dataKey:'mops',name:'MOPS Diesel (SGP)',
+              stroke:'#0ea5e9',strokeWidth:2.5,dot:false,
+              activeDot:{r:5,fill:'#0ea5e9',strokeWidth:0}})
+          )
+        ),
+
+        h('div',{style:{display:'flex',gap:20,marginTop:6,paddingLeft:42,flexWrap:'wrap'}},
+          [{dot:true,c:'#f43f5e',t:'4 มี.ค. — วิกฤตตะวันออกกลาง MOPS Diesel +81% ใน 10 วัน'},
+           {dot:false,c:'#f43f5e80',t:'10 มี.ค. — MOPS Diesel สูงสุด $164.0/bbl ใน 30 วัน'}
+          ].map(function(x,i){
+            return h('div',{key:i,style:{display:'flex',alignItems:'center',gap:5,
+              fontSize:9,color:x.c,fontFamily:FMONO}},
+              h('span',{style:{width:7,height:7,borderRadius:'50%',flexShrink:0,
+                display:'inline-block',background:x.dot?x.c:'transparent',
+                border:'1px solid '+x.c}}),
+              x.t);
+          })
+        )
+      ),
+
+      /* ── bar charts ── */
+      h('div',{style:{...CARD,padding:'18px 16px'}},
+        h('div',{style:{marginBottom:14}},
+          h('div',{style:SLBL},'02 · โครงสร้างราคาน้ำมันไทย หน้าปั๊ม กทม.'),
+          h('div',{style:{fontSize:11,color:'#475569',marginTop:2}},
+            'บาร์ = ต้นทุนก่อนชดเชย · เส้น = ราคาขายปลีกจริง (หลังกองทุนฯ ชดเชย) · อ้างอิง สนพ. 14 มี.ค. 2569')
+        ),
+
+        h('div',{style:{display:'flex',gap:16,flexWrap:'wrap'}},
+          FUELS.map(function(fuel){
+            return h('div',{key:fuel.id,style:{flex:'1 1 260px'}},
+
+              h('div',{style:{textAlign:'center',marginBottom:10}},
+                h('span',{style:{display:'inline-block',
+                  background:fuel.color+'18',border:'1px solid '+fuel.color+'45',
+                  color:fuel.color,borderRadius:20,padding:'4px 18px',
+                  fontSize:13,fontWeight:700}},fuel.name)
+              ),
+
+              h(RC.ResponsiveContainer,{width:'100%',height:340},
+                h(RC.BarChart,{data:fuel.rows,
+                  margin:{top:22,right:16,bottom:6,left:0},barSize:95},
+                  h(RC.CartesianGrid,{strokeDasharray:'2 3',stroke:'#0f1520',vertical:false}),
+                  h(RC.XAxis,{dataKey:'label',
+                    tick:{fill:'#334155',fontSize:11,fontFamily:FMONO},
+                    tickLine:false,axisLine:{stroke:'#1c2535'}}),
+                  h(RC.YAxis,{tick:{fill:'#334155',fontSize:9,fontFamily:FMONO},
+                    tickLine:false,axisLine:false,
+                    tickFormatter:function(v){return v+'฿';},
+                    domain:[0,50],ticks:[0,10,20,30,40,50],width:36}),
+                  h(RC.Tooltip,{content:h(TipBar),cursor:{fill:'#ffffff05'}}),
+                  SEG_KEYS.map(function(key,idx){
+                    return h(RC.Bar,{key:key,dataKey:key,stackId:'s',
+                      fill:SEG_COLOR[key],
+                      radius:idx===SEG_KEYS.length-1?[4,4,0,0]:[0,0,0,0]});
+                  }),
+                  h(RC.ReferenceLine,{y:fuel.retail,stroke:fuel.color,strokeWidth:2.5,
+                    label:{value:'ราคาขายจริง '+fuel.retail+' ฿',
+                      position:'insideTopRight',fill:fuel.color,
+                      fontSize:10,fontFamily:FMONO,fontWeight:700,dy:-8}})
+                )
+              ),
+
+              h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',
+                gap:8,marginTop:6}},
+                [
+                  {lbl:'ราคาขายปลีก',val:fuel.retail.toFixed(2)+' ฿',     clr:fuel.color},
+                  {lbl:'ชดเชย/ลิตร', val:'-'+fuel.sub.toFixed(2)+' ฿',    clr:'#f43f5e'},
+                  {lbl:'% ชดเชย',
+                   val:((fuel.sub/fuel.full)*100).toFixed(1)+'%',
+                   clr:fuel.sub>5?'#f43f5e':'#fb923c'},
+                ].map(function(st,i){
+                  return h('div',{key:i,style:{background:'#070910',borderRadius:8,
+                    padding:'10px 8px',border:'1px solid #111827',textAlign:'center'}},
+                    h('div',{style:{fontSize:8,color:'#334155',letterSpacing:'0.1em',
+                      textTransform:'uppercase',marginBottom:5,fontFamily:FMONO}},st.lbl),
+                    h('div',{style:{fontSize:17,fontWeight:700,color:st.clr,
+                      fontFamily:FMONO,lineHeight:1}},st.val)
+                  );
+                })
+              )
+            );
+          })
+        ),
+
+        /* legend */
+        h('div',{style:{display:'flex',flexWrap:'wrap',gap:10,marginTop:18,
+          paddingTop:14,borderTop:'1px solid #0f1520'}},
+          SEG_KEYS.map(function(key){
+            return h('div',{key:key,style:{display:'flex',alignItems:'center',gap:5}},
+              h('div',{style:{width:10,height:10,borderRadius:2,
+                background:SEG_COLOR[key],flexShrink:0}}),
+              h('span',{style:{fontSize:10,color:'#475569'}},key));
+          }),
+          h('div',{style:{display:'flex',alignItems:'center',gap:5,marginLeft:4}},
+            h('div',{style:{width:18,height:2,background:'#94a3b8',borderRadius:1}}),
+            h('span',{style:{fontSize:10,color:'#475569'}},'เส้น = ราคาขายจริง'))
+        )
+      ),
+
+      /* ── callout ── */
+      h('div',{style:{marginTop:14,background:'#120916',
+        border:'1px solid #f43f5e30',borderRadius:12,padding:'14px 18px',
+        display:'flex',gap:14,flexWrap:'wrap',alignItems:'center'}},
+        h('span',{style:{fontSize:22}},'💸'),
+        h('div',{style:{flex:1}},
+          h('div',{style:{fontSize:11,color:'#f43f5e',fontWeight:700,
+            fontFamily:FMONO,marginBottom:4}},'สถานการณ์วิกฤตกองทุนน้ำมันเชื้อเพลิง'),
+          h('div',{style:{fontSize:11,color:'#64748b',lineHeight:1.9}},
+            'ดีเซล B7 ต้นทุนก่อนชดเชย ',
+            h('strong',{style:{color:'#fb923c'}},'~45.40 ฿/ลิตร'),
+            ' แต่ขายปลีกเพียง ',
+            h('strong',{style:{color:'#fb923c'}},'29.94 ฿/ลิตร'),
+            ' — กองทุนฯ แบกรับ ',
+            h('strong',{style:{color:'#f43f5e'}},'-15.45 ฿/ลิตร (34%)'),
+            ' ใช้งบ ',
+            h('strong',{style:{color:'#f43f5e'}},'1,445 ล้านบาท/วัน'),
+            ' สูงกว่าช่วงสงครามรัสเซีย–ยูเครน (14.01 ฿/ลิตร)'
+          )
+        ),
+        h('div',{style:{background:'#1e0b14',border:'1px solid #f43f5e50',
+          borderRadius:8,padding:'10px 16px',textAlign:'center',flexShrink:0}},
+          h('div',{style:{fontSize:9,color:'#f43f5e80',fontFamily:FMONO,marginBottom:4}},
+            'สถานะกองทุน ณ 8 มี.ค.'),
+          h('div',{style:{fontSize:20,fontWeight:700,color:'#f43f5e',fontFamily:FMONO}},
+            '-786 ล้านบาท'),
+          h('div',{style:{fontSize:9,color:'#475569',marginTop:2}},'บัญชีสุทธิ')
+        )
+      ),
+
+      /* ── footnote ── */
+      h('div',{style:{marginTop:12,textAlign:'center',color:'#1c2535',
+        fontSize:9,fontFamily:FMONO,lineHeight:1.9}},
+        '⚠️ ราคาน้ำมันโลก: ประมาณการอ้างอิง ก.พ.–มี.ค. 2569 · ราคาน้ำมันไทย: อ้างอิง สนพ. / มติชน / ไทยพีบีเอส 13–14 มี.ค. 2569',
+        h('br'),
+        'ตัวเลขโครงสร้างราคาเป็นค่าประมาณการเพื่อแสดงโครงสร้างทางคณิตศาสตร์ตามกลไกราคา ณ สัปดาห์ที่ 2 ของเดือนมีนาคม 2569'
+      )
+    );
+  }
+
+  /* ── boot ── */
+  function bootstrap() {
+    RC = window.Recharts;
+    if (!RC) {
+      console.error('Recharts not loaded; check CDN/network settings.');
+      return;
+    }
+    ReactDOM.createRoot(document.getElementById('root'))
+      .render(h(Dashboard, null));
+  }
+
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', bootstrap);
+  } else {
+    bootstrap();
+  }
+
+}());
+</script>
+</body>
+</html>
